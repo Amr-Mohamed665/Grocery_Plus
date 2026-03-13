@@ -2,6 +2,7 @@ import BestSellCard from "./BestSellCard";
 import { useBestSells } from "../../hooks/useHomeData";
 import type { Product } from "../../lib/types/home.types";
 import { getProductTitle, getPrice, getImageUrl, getProductCategory } from "../../lib/utils/product.utils";
+import { Link } from "react-router-dom";
 
 const BestSells = () => {
   const { data, isLoading: loading, isError, error } = useBestSells();
@@ -25,6 +26,9 @@ const BestSells = () => {
       ) : isError ? (
         <div className="text-center text-red-500 py-8 font-semibold">
           Failed to fetch best sells: {error instanceof Error ? error.message : "Error"}
+           <p className="text-gray-500 text-xl">
+              Please try to <Link to="/login" className="text-blue-500 font-bold hover:underline">Signin</Link> first.
+            </p>
         </div>
       ) : products.length === 0 ? (
         <div className="text-center text-gray-500 py-8">No best selling products found.</div>

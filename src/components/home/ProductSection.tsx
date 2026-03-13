@@ -8,6 +8,7 @@ interface ProductSectionProps {
 }
 
 import { getProductTitle, getPrice, getImageUrl, getProductCategory } from "../../lib/utils/product.utils";
+import { Link } from "react-router-dom";
 
 const CATEGORY_SEQUENCE = [
   "All",
@@ -58,7 +59,14 @@ const ProductSection = ({ title }: ProductSectionProps) => {
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-900"></div>
           </div>
         ) : isError ? (
-          <div className="text-center text-red-500 py-8 font-semibold min-h-[460px] flex items-center justify-center">Failed to fetch {title}: {error instanceof Error ? error.message : "Error"}</div>
+          <div className="flex flex-col items-center justify-center py-8 min-h-[460px]">
+            <div className="text-center text-red-500 font-semibold mb-2">
+              Failed to fetch {title}: {error instanceof Error ? error.message : "Error"}
+            </div>
+            <p className="text-gray-500 text-xl">
+              Please try to <Link to="/login" className="text-blue-500 font-bold hover:underline">Signin</Link> first.
+            </p>
+          </div>
         ) : (
           CATEGORY_SEQUENCE.map((cat) => {
             const filtered = cat === "All" 
